@@ -16,11 +16,12 @@
 </p>
 
 <p>
-  Twenty-five chapters ship code, one folder each, in
-  <a href="https://github.com/nexagenlabs/molecular-docking-ai-era">one repository</a>.
-  Clone it once and you have everything in the book. Each chapter stands alone:
-  open its folder, run <code>run.sh</code>, and the numbers printed in that
-  chapter come out.
+  Twenty-five of the chapters ship code, one folder for each, in
+  <a href="https://github.com/nexagenlabs/molecular-docking-ai-era">a single repository</a>.
+  Clone it once and you have everything the book runs. The folders do not depend
+  on one another, so you can open the one for the chapter you are reading, run
+  <code>run.sh</code>, and watch the numbers printed in that chapter come out on
+  your own machine.
 </p>
 
 <div class="start">
@@ -34,38 +35,41 @@
 <h2>Every number in the book is asserted by a test</h2>
 
 <p>
-  The book prints measured values rather than illustrative ones. Those values
-  live in the repository as expected results, and the test suite asserts them,
-  so a divergence between page and code shows up as a failing build rather than
-  as a reader's afternoon.
+  The values printed in this book were measured rather than chosen to
+  illustrate a point. Each of them also lives in the repository as an expected
+  result, and the test suite checks the code against it every time the suite
+  runs. So if the page and the code ever drift apart, what you see is a failing
+  build, and not an afternoon spent wondering whether the mistake is yours.
 </p>
 
 <p>
-  Two hundred and fifty-six tests run from a fresh clone and the suite passes,
-  on Windows and on Ubuntu. A few are marked expected-to-fail where different
-  RDKit and AutoDock Vina builds produce slightly different coordinates &mdash;
-  which few depends on the platform, and the reason is attached to each. Nothing
-  is tuned to match.
+  Two hundred and fifty-six tests run from a fresh clone, and the suite passes
+  on Windows and on Ubuntu. A few are marked expected to fail, because different
+  builds of RDKit and AutoDock Vina return slightly different coordinates. Which
+  few depends on your platform, and each one carries the reason it is there.
+  Nothing has been tuned to make a test pass.
 </p>
 
 <h2>Three things that silently ruin a result</h2>
 
 <p>
   <code>--minimize</code> on an RMSD call superimposes the two structures before
-  it measures them, which discards the thing a redock exists to test. Measured
-  here on a pose displaced by exactly 3.0&nbsp;&Aring;: without the flag it
-  returns <code>3.00000</code>, and with it <code>0.00000</code>.
-  <strong>The flag does not weaken a validation. It makes every validation
-  pass</strong> &mdash; a redock that never left the crystal pose and one that
-  missed by 3&nbsp;&Aring; report the same number. A test in the repository
-  fails the build if the string appears anywhere in it.
+  it measures them, and the distance between them is the whole of what a redock
+  is meant to test. You can watch this happen on a pose displaced by exactly
+  3.0&nbsp;&Aring;: without the flag the call returns <code>3.00000</code>, and
+  with it <code>0.00000</code>. <strong>The flag does not weaken your
+  validation. It makes every validation pass</strong>, so that a redock which
+  never left the crystal pose and one that missed by 3&nbsp;&Aring; report the
+  same number. There is a test in the repository that fails the build if the
+  string appears anywhere in it.
 </p>
 
 <p>
-  The other two are quieter. Vina's default seed of 0 means random, not zero, so
-  an unseeded run cannot be repeated; and PDBQT drops formal charge and reorders
-  atoms, so keep an SDF as the reference copy. None of the three produces an
-  error.
+  The other two are quieter. Vina's default seed of 0 means random rather than
+  zero, so a run you did not seed cannot be repeated, and nothing in the log
+  will tell you so. PDBQT drops formal charge and reorders atoms, which is why
+  you should keep an SDF as your reference copy and convert outward only. None
+  of the three raises an error.
 </p>
 
 <h2>One system, all the way through</h2>
@@ -75,8 +79,8 @@
   <strong>AmpC &beta;-lactamase from <em>Escherichia coli</em></strong>
   (UniProt P00811): four public crystal structures, a congeneric series of
   inhibitors with measured affinities, and five published prospective screening
-  campaigns with experimental follow-up. Everything that can be reproduced from
-  public files, can be.
+  campaigns with experimental follow-up. Nothing in the worked example rests on
+  data you cannot obtain yourself.
 </p>
 
 <h2>The chapters</h2>
@@ -119,7 +123,7 @@
   </li>
   <li>
     <span class="name">9 &middot; Your first docking run</span><br>
-    A reproducible run: the seed, the box, and what silence looks like.
+    A run you can repeat: the seed, the box, and what Vina does not tell you.
     <span class="url"><a href="/ch09"><code>dock.nexagenlabs.com/ch09</code></a></span>
   </li>
   <li>
@@ -179,7 +183,7 @@
   </li>
   <li>
     <span class="name">22 &middot; Free energy</span><br>
-    Free energy with replicates, and standard errors that mean something.
+    Free energy with replicates, and standard errors computed across them.
     <span class="url"><a href="/ch22"><code>dock.nexagenlabs.com/ch22</code></a></span>
   </li>
   <li>
@@ -189,7 +193,7 @@
   </li>
   <li>
     <span class="name">24 &middot; Network pharmacology</span><br>
-    Enrichment that refuses to run without an explicit background.
+    Enrichment that will not run until you state the background set.
     <span class="url"><a href="/ch24"><code>dock.nexagenlabs.com/ch24</code></a></span>
   </li>
   <li>
@@ -212,15 +216,17 @@
 
 <p class="note">
   Chapters 1 and 19 ship no code, so there is no <code>/ch01</code> or
-  <code>/ch19</code>. If you typed one, you are in the right place already.
+  <code>/ch19</code>. If you typed one of those, this page is where you were
+  going anyway.
 </p>
 
 <h2>Versions</h2>
 <p>
-  Parts of this book date faster than the rest. Model releases, licences and
-  tool versions are listed with a dated changelog at
+  Some parts of this book will date faster than others. Model releases, licences
+  and tool versions are listed, with a dated changelog, at
   <a href="/versions"><code>dock.nexagenlabs.com/versions</code></a>.
-  Chapters 13 to 16 point here for a reason.
+  Chapters 13 to 16 send you there because those are the chapters most likely to
+  have moved on by the time you read them.
 </p>
 
 <h2>References</h2>
@@ -234,7 +240,7 @@
 <p>
   Corrections to the book and to the code are listed on the
   <a href="/errata">errata page</a>. If you have found an error in either,
-  please report it: the page says how.
+  please report it. The page says how.
 </p>
 
 <footer>

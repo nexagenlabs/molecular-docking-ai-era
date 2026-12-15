@@ -16,9 +16,10 @@
 </p>
 
 <p>
-  A page that has been printed cannot be patched, so this is where corrections
-  live. Entries name the printing they apply to, because a correction made in
-  the second printing is not an error in the second printing.
+  A page that has already been printed cannot be patched, so this is where
+  corrections live instead. Each entry names the printing it applies to, because
+  a correction made in the second printing is not an error in the second
+  printing.
 </p>
 
 <div class="scroll">
@@ -43,8 +44,8 @@
 
 <h2>Reporting one</h2>
 <p>
-  Please report anything that looks wrong, including in the code. Two ways, and
-  neither is preferred:
+  Please report anything that looks wrong, in the code as much as in the prose.
+  There are two ways, and I do not prefer either:
 </p>
 <ul>
   <li>
@@ -58,28 +59,29 @@
   </li>
 </ul>
 <p>
-  It helps to include the printing, if the copyright page gives one, and the
-  page number. For code, the chapter folder and the failing command are enough.
+  It helps if you include the printing, where the copyright page gives one, and
+  the page number. For code, the chapter folder and the failing command are
+  enough.
 </p>
 
 <h2>Code corrections</h2>
 <p>
-  Where a correction affects code rather than prose, the repository is fixed as
-  well, and the commit is the record. Every measured value the book prints is
-  asserted by a test in the repository, so a divergence between page and code
-  shows up as a failing build rather than as a reader's afternoon.
+  Where a correction affects the code rather than the prose, the repository is
+  fixed as well, and the commit is the record. Every measured value the book
+  prints is asserted by a test in the repository, so a disagreement between the
+  page and the code turns up as a failing build before it reaches a reader.
 </p>
 
 <h2>The printed addresses can be corrected too</h2>
 <p>
   Every <code>dock.nexagenlabs.com/chNN</code> address in the book is a redirect
-  rather than a destination, and it is served as a <strong>302, not a
+  rather than a destination, and each one is served as a <strong>302, not a
   301</strong>. That single digit is what keeps those addresses correctable. A
-  301 is cached by the browser and by intermediaries indefinitely: a reader who
-  followed one once would go on being sent to the old target no matter what was
-  changed at this end &mdash; unreachable by any later correction, with nothing
-  on screen to say so. A 302 is looked up every time, so where a chapter points
-  can still be changed after the book is printed.
+  301 is cached by your browser and by intermediaries indefinitely, so a reader
+  who followed one once would go on being sent to the old target no matter what
+  I changed at this end, with nothing on screen to say so. A 302 is looked up
+  every time, which means where a chapter points can still be changed after the
+  book is printed.
 </p>
 
 <p class="note">
